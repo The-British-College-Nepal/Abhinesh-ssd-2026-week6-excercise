@@ -5,10 +5,6 @@ import java.util.Stack;
 /**
  * A simple number sorter based on the use of two stacks.
  *
- * Your task in Issue #2:
- * Implement sort(int[] numbers, boolean ascending) using two Stack<Integer> instances
- * (srcStack and destStack) and print the sorted numbers prefixed with "Sorted: ".
- *
  * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
  */
 public class NumberSorter {
@@ -21,15 +17,30 @@ public class NumberSorter {
      *                  or descending (false) order.
      */
     public void sort(int[] numbers, boolean ascending) {
-        // TODO (Issue #2):
-        // 1. Push all elements of 'numbers' onto srcStack.
-        // 2. While srcStack is not empty:
-        //    - Pop 'next' from srcStack.
-        //    - While destStack is not empty and its top element is out of order
-        //      (destStack.peek() > next for ascending, or destStack.peek() < next for descending),
-        //      pop from destStack and push back onto srcStack.
-        //    - Push 'next' onto destStack.
-        // 3. Print "Sorted: " followed by each number in destStack separated by spaces, then newline.
-        System.out.println("Sorted: ");
+        Stack<Integer> srcStack = new Stack<>();
+        Stack<Integer> destStack = new Stack<>();
+
+        for (int n : numbers) {
+            srcStack.push(n);
+        }
+
+        while (!srcStack.isEmpty()) {
+            int next = srcStack.pop();
+            while (!destStack.isEmpty()
+                    && ((ascending && destStack.peek() > next)
+                    || (!ascending && destStack.peek() < next))) {
+                srcStack.push(destStack.pop());
+            }
+            destStack.push(next);
+        }
+
+        StringBuilder output = new StringBuilder("Sorted: ");
+        for (int i = 0; i < destStack.size(); i++) {
+            if (i > 0) {
+                output.append(" ");
+            }
+            output.append(destStack.get(i));
+        }
+        System.out.println(output);
     }
 }
